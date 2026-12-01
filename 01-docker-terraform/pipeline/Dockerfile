@@ -6,10 +6,10 @@ WORKDIR /app
 
 ENV PATH="/app/.venv/bin:$PATH"
 
-COPY "pyproject.toml" "uv.lock" ".python-version" ./
+COPY pyproject.toml uv.lock .python-version ./
 
 RUN uv sync --locked --no-install-project
 
-COPY pipeline.py pipeline.py
+COPY ingest_data.py .
 
-ENTRYPOINT ["uv", "run", "--no-sync", "python", "pipeline.py"]
+ENTRYPOINT ["python", "ingest_data.py"]
