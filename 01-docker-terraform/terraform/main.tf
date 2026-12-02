@@ -8,14 +8,14 @@ terraform {
 }
 
 provider "google" {
-  credentials = "./keys/my-creds.json"
-  project     = "project-51e76b28-5fef-4ebc-958"
-  region      = "asia-south2"
+  credentials = file(var.credentials)
+  project     = var.project
+  region      = var.location
 }
 
 resource "google_storage_bucket" "demo-bucket" {
-  name                        = "project-51e76b28-5fef-4ebc-958-terra-bucket"
-  location                    = "asia-south2"
+  name                        = var.gcs_bucket_name
+  location                    = var.location
   force_destroy               = true
   uniform_bucket_level_access = true
 
@@ -27,4 +27,10 @@ resource "google_storage_bucket" "demo-bucket" {
       type = "AbortIncompleteMultipartUpload"
     }
   }
+}
+
+
+resource "google_bigquery_dataset" "demo_dataset" {
+  dataset_id = var.bq_dataset_name
+  location   = var.location
 }
