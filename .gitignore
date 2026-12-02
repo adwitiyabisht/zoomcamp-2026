@@ -1,2 +1,3 @@
 *.parquet
 01-docker-terraform/pipeline/ny_taxi_postgres_data/
+01-docker-terraform/terraform/keys
