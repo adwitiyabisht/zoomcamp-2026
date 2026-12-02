@@ -33,7 +33,16 @@ uv run python ingest_data.py \
     --month=1 \
     --chunksize=100000
 
-
+docker run -it \
+  -e PGADMIN_DEFAULT_EMAIL="admin@admin.com" \
+  -e PGADMIN_DEFAULT_PASSWORD="root" \
+  -v pgadmin_data:/var/lib/pgadmin \
+  -p 8085:80 \
+  --network=pg-network \
+  --name pgadmin \
+  dpage/pgadmin4
 
 
 uv run pgcli -h localhost -p 5432 -u root -d ny_taxi
+
+
