@@ -29,3 +29,6 @@ override.tf.json
 
 # airflow logs
 airflow-zoomcamp/logs/
+
+#gcp
+airflow-zoomcamp/gcp
