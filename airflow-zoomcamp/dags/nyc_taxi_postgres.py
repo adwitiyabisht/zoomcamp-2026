@@ -127,3 +127,4 @@ def nyc_taxi_pipeline():
     build_url() >> download_data() >> load_to_staging() >> merge_to_main()
 
 nyc_taxi_pipeline()
+
