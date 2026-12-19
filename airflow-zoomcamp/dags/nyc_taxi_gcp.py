@@ -32,7 +32,7 @@ STAGING_SCHEMA = [
 @dag(
     dag_id="nyc_taxi_gcp",
     start_date=pendulum.datetime(2020, 1, 1, tz="Asia/Kolkata"),
-    end_date=pendulum.datetime(2020, 12, 1, tz="Asia/Kolkata"),
+    end_date=pendulum.datetime(2021, 7, 1, tz="Asia/Kolkata"),
     schedule="@monthly",
     catchup=True,
     max_active_runs=1
